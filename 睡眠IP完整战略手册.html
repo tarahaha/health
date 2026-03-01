@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何清医生 · 睡眠IP完整战略手册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #141414;
+  --cream: #faf7f2;
+  --moss: #1e4d2b;
+  --sage: #3a7d44;
+  --gold: #b8860b;
+  --gold-lt: #d4a017;
+  --red: #8b2020;
+  --muted: #6b6b5a;
+  --border: #d8cdb8;
+  --warm: #f5ede0;
+  --sect: #f0ebe0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans SC',sans-serif;font-size:14px;line-height:1.8;overflow-x:hidden;}
+
+/* ── NAV ── */
+.toc{background:var(--ink);padding:0 64px;display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;z-index:100;overflow-x:auto;}
+.toc a{color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:0.25em;text-decoration:none;padding:16px 18px;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.2s;}
+.toc a:hover{color:var(--gold-lt);border-bottom-color:var(--gold);}
+
+/* ── HERO ── */
+.hero{background:var(--ink);color:white;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 15%,rgba(30,77,43,0.45) 0%,transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(139,32,32,0.2) 0%,transparent 50%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;}
+.hero-top{padding:36px 64px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.07);position:relative;z-index:2;}
+.hero-logo{font-family:'Noto Serif SC',serif;font-size:12px;font-weight:300;letter-spacing:0.35em;color:rgba(255,255,255,0.4);}
+.hero-meta{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.2em;text-align:right;}
+.hero-body{display:flex;flex-direction:column;justify-content:center;padding:80px 64px;position:relative;z-index:2;}
+.hero-kicker{font-size:10px;letter-spacing:0.55em;color:var(--gold-lt);text-transform:uppercase;margin-bottom:36px;display:flex;align-items:center;gap:14px;}
+.hero-kicker::before{content:'';width:36px;height:1px;background:var(--gold-lt);display:block;}
+.hero-title{font-family:'Noto Serif SC',serif;font-size:clamp(48px,7vw,92px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:22px;}
+.hero-title em{font-style:normal;color:var(--gold-lt);}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.42);font-weight:300;max-width:520px;margin-bottom:52px;line-height:1.9;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{padding:5px 14px;border:1px solid rgba(255,255,255,0.13);font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);}
+.pill.on{border-color:var(--gold);color:var(--gold-lt);background:rgba(184,134,11,0.1);}
+.hero-stats{padding:40px 64px;border-top:1px solid rgba(255,255,255,0.07);display:grid;grid-template-columns:repeat(5,1fr);position:relative;z-index:2;}
+.hs{text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,0.05);}
+.hs:last-child{border:none;}
+.hs-n{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-lt);display:block;}
+.hs-l{font-size:10px;color:rgba(255,255,255,0.28);letter-spacing:0.15em;margin-top:4px;}
+
+/* ── STRIP ── */
+.strip{background:var(--gold);padding:13px 64px;display:flex;gap:28px;font-size:10px;letter-spacing:0.3em;color:rgba(255,255,255,0.85);text-transform:uppercase;overflow:hidden;}
+.strip span{white-space:nowrap;}
+
+/* ── FLOW BAR ── */
+.flow{background:var(--ink);padding:40px 64px;}
+.flow-title{font-size:10px;letter-spacing:0.4em;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:20px;}
+.flow-steps{display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+.flow-step{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:12px 20px;font-size:12px;color:rgba(255,255,255,0.7);letter-spacing:0.1em;position:relative;}
+.flow-step.active{background:rgba(196,149,26,0.15);border-color:var(--gold);color:var(--gold-lt);}
+.flow-arrow{color:rgba(255,255,255,0.2);padding:0 8px;font-size:14px;}
+
+/* ── CHAPTER ── */
+.ch{padding:100px 64px 0;max-width:1280px;margin:0 auto;}
+.ch-n{font-family:'Playfair Display',serif;font-size:96px;color:var(--border);line-height:1;margin-bottom:-10px;display:block;}
+.ch-tag{font-size:10px;letter-spacing:0.5em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.ch-title{font-family:'Noto Serif SC',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.2;margin-bottom:18px;}
+.ch-desc{font-size:15px;color:var(--muted);max-width:620px;line-height:1.9;border-bottom:1px solid var(--border);padding-bottom:44px;margin-bottom:44px;}
+
+/* ── SECTION ── */
+.sec{padding:0 64px 56px;max-width:1280px;margin:0 auto;}
+.sec-title{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2px;}
+
+/* ── CARDS ── */
+.c{background:white;padding:30px;}
+.c-warm{background:var(--warm);}
+.c-sect{background:var(--sect);}
+.c-ink{background:var(--ink);color:white;}
+.c-moss{background:var(--moss);color:white;}
+.c-gold{background:var(--gold);color:white;}
+.c-red{background:var(--red);color:white;}
+.c-tag{font-size:10px;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+.c-ink .c-tag,.c-moss .c-tag{color:var(--gold-lt);}
+.c-gold .c-tag,.c-red .c-tag{color:rgba(255,255,255,0.65);}
+.c-num{font-family:'Playfair Display',serif;font-size:42px;color:var(--border);line-height:1;margin-bottom:10px;display:block;}
+.c-ink .c-num,.c-moss .c-num{color:rgba(255,255,255,0.08);}
+.c-title{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.4;}
+.c-ink .c-title,.c-moss .c-title,.c-gold .c-title,.c-red .c-title{color:white;}
+.c-body{font-size:13px;color:var(--muted);line-height:1.8;}
+.c-ink .c-body{color:rgba(255,255,255,0.55);}
+.c-moss .c-body{color:rgba(255,255,255,0.62);}
+.c-gold .c-body{color:rgba(255,255,255,0.85);}
+.c-red .c-body{color:rgba(255,255,255,0.8);}
+
+/* ── REASON BOX ── */
+.rb{border-left:3px solid var(--gold);background:var(--warm);padding:18px 22px;margin-top:14px;}
+.rb.g{border-color:var(--sage);}
+.rb.r{border-color:var(--red);}
+.rb-l{font-size:10px;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.rb.g .rb-l{color:var(--sage);}
+.rb.r .rb-l{color:var(--red);}
+.rb-l::before{content:'▶';font-size:7px;}
+.rb-t{font-size:13px;color:var(--muted);line-height:1.8;}
+
+/* ── IP GRID ── */
+.ip-grid{display:grid;grid-template-columns:1fr 2fr;gap:2px;}
+.ip-id{background:var(--ink);color:white;padding:44px 38px;}
+.ip-id-name{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:900;color:white;margin-bottom:6px;}
+.ip-id-sub{font-size:12px;color:var(--gold-lt);letter-spacing:0.2em;margin-bottom:36px;}
+.ip-attr{margin-bottom:18px;}
+.ip-attr-l{font-size:10px;color:rgba(255,255,255,0.28);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:5px;}
+.ip-attr-v{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;}
+.ip-advs{display:grid;grid-template-rows:repeat(3,1fr);gap:2px;}
+.ip-adv{padding:28px 36px;display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start;}
+.ip-adv:nth-child(1){background:var(--warm);}
+.ip-adv:nth-child(2){background:white;}
+.ip-adv:nth-child(3){background:var(--sect);}
+.ip-adv-icon{font-family:'Playfair Display',serif;font-size:38px;color:var(--border);line-height:1;}
+.ip-adv-title{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:7px;}
+.ip-adv-body{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* ── PULLQUOTE ── */
+.pq{background:var(--moss);color:white;padding:68px 80px;position:relative;overflow:hidden;}
+.pq.dark{background:var(--ink);}
+.pq::before{content:'\201C';font-family:'Playfair Display',serif;font-size:200px;color:rgba(255,255,255,0.04);position:absolute;top:-30px;left:40px;line-height:1;}
+.pq-t{font-family:'Noto Serif SC',serif;font-size:clamp(18px,2.4vw,28px);font-weight:300;line-height:1.7;position:relative;z-index:1;max-width:800px;}
+.pq-t em{font-style:normal;color:var(--gold-lt);font-weight:600;}
+.pq-s{margin-top:22px;font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.3em;text-transform:uppercase;}
+
+/* ── VIRAL FORMULA ── */
+.vformula{background:var(--ink);padding:40px;display:flex;align-items:center;flex-wrap:wrap;}
+.vf-part{flex:1;text-align:center;padding:16px;}
+.vf-l{font-size:10px;letter-spacing:0.35em;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:10px;}
+.vf-v{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--gold-lt);}
+.vf-op{font-family:'Playfair Display',serif;font-size:30px;color:rgba(255,255,255,0.15);padding:0 6px;}
+
+/* ── MATRIX ── */
+.mx{display:grid;grid-template-columns:175px 1fr;gap:2px;margin-bottom:2px;}
+.mx-l{background:var(--ink);color:white;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;}
+.mx-ln{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:white;margin-bottom:5px;}
+.mx-ls{font-size:11px;color:rgba(255,255,255,0.32);letter-spacing:0.1em;}
+.mx-r{background:white;padding:22px 26px;}
+.mx-alt .mx-l{background:var(--moss);}
+.mx-alt .mx-r{background:var(--warm);}
+.mi{display:flex;gap:10px;margin-bottom:7px;font-size:13px;color:var(--muted);align-items:flex-start;line-height:1.6;}
+.mi-n{font-family:'Playfair Display',serif;font-size:13px;color:var(--border);flex-shrink:0;min-width:18px;}
+
+/* ── TAGS ── */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.t{padding:4px 10px;background:var(--sect);font-size:11px;color:var(--muted);}
+.t.g{background:#e8f5e9;color:#1e4d2b;}
+.t.r{background:#fce8e8;color:#8b2020;}
+.t.y{background:#fff8e1;color:#8b6914;}
+
+/* ── TYPE CARDS ── */
+.type-card{background:white;overflow:hidden;margin-bottom:2px;}
+.type-h{padding:24px 30px 18px;}
+.type-h-1{background:#f1f8e9;}
+.type-h-2{background:#fce4ec;}
+.type-h-3{background:#e3f2fd;}
+.type-h-4{background:#f3e5f5;}
+.type-h-5{background:#fff3e0;}
+.type-badge{display:inline-block;padding:3px 11px;font-size:10px;letter-spacing:0.2em;margin-bottom:9px;border-radius:2px;}
+.tb-1{background:#c8e6c9;color:#1b5e20;}
+.tb-2{background:#f8bbd0;color:#880e4f;}
+.tb-3{background:#bbdefb;color:#0d47a1;}
+.tb-4{background:#e1bee7;color:#4a148c;}
+.tb-5{background:#ffe0b2;color:#e65100;}
+.type-name{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;margin-bottom:5px;}
+.type-sub{font-size:12px;color:var(--muted);}
+.type-body{padding:22px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.trow-l{font-size:10px;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.trow-v{font-size:13px;color:var(--ink);line-height:1.7;}
+.type-angles{padding:0 30px 22px;}
+.type-angles .trow-l{font-size:10px;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+
+/* ── SEVERITY ── */
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.sv-c{background:white;overflow:hidden;}
+.sv-h{padding:26px 30px 18px;}
+.sv-h-1{background:#e8f5e9;}
+.sv-h-2{background:#fff8e1;}
+.sv-h-3{background:#fce8e8;}
+.sv-badge{display:inline-block;padding:4px 12px;font-size:10px;letter-spacing:0.2em;margin-bottom:9px;border-radius:2px;}
+.svb-1{background:#c8e6c9;color:#1b5e20;}
+.svb-2{background:#fff3cd;color:#6d4c00;}
+.svb-3{background:#ffcdd2;color:#7f0000;}
+.sv-name{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;margin-bottom:5px;}
+.sv-sub{font-size:12px;color:var(--muted);}
+.sv-body{padding:22px 30px;display:flex;flex-direction:column;gap:14px;}
+.sv-rl{font-size:10px;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.sv-rv{font-size:13px;color:var(--ink);line-height:1.7;}
+
+/* ── PRODUCT TABLE ── */
+.pt{width:100%;border-collapse:collapse;}
+.pt th{background:var(--ink);color:rgba(255,255,255,0.4);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;padding:13px 18px;text-align:left;font-weight:400;}
+.pt td{padding:14px 18px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.7;}
+.pt tr:nth-child(even) td{background:var(--warm);}
+.pt-name{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:700;}
+.pt-price{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);}
+.dot{width:10px;height:10px;border-radius:50%;margin:auto;display:block;}
+.dot-g{background:#4caf50;}
+.dot-y{background:#ffc107;}
+.dot-r{background:#f44336;}
+
+/* ── PRODUCT CATEGORY ── */
+.prod-cat{margin-bottom:2px;}
+.prod-cat-header{background:var(--ink);color:white;padding:20px 28px;display:flex;align-items:center;gap:20px;}
+.prod-cat-num{font-family:'Playfair Display',serif;font-size:28px;color:rgba(255,255,255,0.15);}
+.prod-cat-title{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;}
+.prod-cat-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-left:auto;}
+.prod-items{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.prod-item{background:white;padding:26px;}
+.prod-item.warm{background:var(--warm);}
+.prod-item-name{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;margin-bottom:8px;}
+.prod-item-price{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:8px;display:block;}
+.prod-item-body{font-size:13px;color:var(--muted);line-height:1.75;}
+.prod-badge{display:inline-block;padding:3px 10px;font-size:10px;border-radius:2px;margin-bottom:8px;}
+.pb-easy{background:#e8f5e9;color:#1b5e20;}
+.pb-med{background:#fff3cd;color:#7a5c00;}
+.pb-hard{background:#fce8e8;color:#8b2020;}
+.pb-now{background:#e3f2fd;color:#0d47a1;}
+
+/* ── MINI PROG ── */
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.mp-flow{display:flex;flex-direction:column;gap:2px;}
+.mp-step{padding:22px 28px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;}
+.mp-1{background:var(--ink);color:white;}
+.mp-2{background:var(--moss);color:white;}
+.mp-3{background:var(--sage);color:white;}
+.mp-4{background:#6aaa74;color:white;}
+.mp-5{background:var(--warm);}
+.mp-sn{font-family:'Playfair Display',serif;font-size:28px;opacity:0.2;}
+.mp-st{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;margin-bottom:5px;}
+.mp-1 .mp-st,.mp-2 .mp-st,.mp-3 .mp-st,.mp-4 .mp-st{color:white;}
+.mp-sd{font-size:13px;opacity:0.65;}
+
+/* ── FUNNEL ── */
+.fn{display:flex;flex-direction:column;gap:2px;}
+.fn-row{display:grid;grid-template-columns:46px 190px 1fr 155px;align-items:stretch;gap:0;}
+.fn-step{display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;}
+.fn-label{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;}
+.fn-ln{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;margin-bottom:3px;}
+.fn-ls{font-size:11px;opacity:0.55;}
+.fn-desc{padding:22px 26px;font-size:13px;line-height:1.7;display:flex;align-items:center;}
+.fn-metric{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;}
+.fn-mn{font-family:'Playfair Display',serif;font-size:24px;display:block;}
+.fn-ml{font-size:10px;opacity:0.55;margin-top:2px;}
+.fn-1 .fn-step,.fn-1 .fn-label,.fn-1 .fn-metric{background:var(--ink);color:white;}
+.fn-1 .fn-desc{background:#242424;color:rgba(255,255,255,0.55);}
+.fn-2 .fn-step,.fn-2 .fn-label,.fn-2 .fn-metric{background:var(--moss);color:white;}
+.fn-2 .fn-desc{background:#265a34;color:rgba(255,255,255,0.6);}
+.fn-3 .fn-step,.fn-3 .fn-label,.fn-3 .fn-metric{background:var(--sage);color:white;}
+.fn-3 .fn-desc{background:#4a9054;color:rgba(255,255,255,0.6);}
+.fn-4 .fn-step,.fn-4 .fn-label,.fn-4 .fn-metric{background:#6aaa74;color:white;}
+.fn-4 .fn-desc{background:#7aba84;color:rgba(255,255,255,0.7);}
+.fn-5 .fn-step,.fn-5 .fn-label,.fn-5 .fn-metric{background:var(--warm);}
+.fn-5 .fn-desc{background:#ede5d8;color:var(--muted);}
+.fn-6 .fn-step,.fn-6 .fn-label,.fn-6 .fn-metric{background:var(--gold);color:white;}
+.fn-6 .fn-desc{background:#c9991e;color:rgba(255,255,255,0.75);}
+
+/* ── MONETIZE TABLE ── */
+.mon{display:flex;flex-direction:column;gap:2px;}
+.mon-row{display:grid;grid-template-columns:160px 1fr 130px 120px;gap:2px;}
+.mon-h{background:var(--ink);color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;padding:12px 16px;display:flex;align-items:center;}
+.mon-cell{background:white;padding:18px 20px;display:flex;align-items:center;}
+.mon-row:nth-child(even) .mon-cell{background:var(--warm);}
+.mon-name{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:700;}
+.mon-price{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);font-weight:700;}
+.mon-timing{font-size:12px;color:var(--muted);}
+.mon-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* ── CASE BOX ── */
+.case-b{background:white;border:1px solid var(--border);padding:28px;margin-top:14px;}
+.case-bl{font-size:10px;letter-spacing:0.35em;color:var(--red);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.case-bl::before{content:'◆';font-size:7px;}
+
+/* ── TABLE GENERAL ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:var(--ink);color:rgba(255,255,255,0.4);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;padding:13px 18px;text-align:left;font-weight:400;}
+.tbl td{padding:14px 18px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.7;}
+.tbl tr:nth-child(even) td{background:var(--warm);}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--border);margin:0 64px;}
+
+footer{background:var(--ink);color:rgba(255,255,255,0.22);padding:48px 64px;text-align:center;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;}
+
+@media(max-width:900px){
+  .hero-top,.hero-body,.hero-stats,.ch,.sec,.strip,.flow{padding-left:24px;padding-right:24px;}
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .ip-grid{grid-template-columns:1fr;}
+  .type-body{grid-template-columns:1fr 1fr;}
+  .sv{grid-template-columns:1fr;}
+  .fn-row{grid-template-columns:1fr;}
+  .mx{grid-template-columns:1fr;}
+  .mon-row{grid-template-columns:1fr 1fr;}
+  .prod-items{grid-template-columns:1fr;}
+  .toc{padding:0 16px;}
+  .div{margin:0 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#s1">身份定位</a>
+  <a href="#s2">为什么睡眠</a>
+  <a href="#s3">执行结构</a>
+  <a href="#s4">爆款逻辑</a>
+  <a href="#s5">失眠分类</a>
+  <a href="#s6">肝的八证三型</a>
+  <a href="#s7">证型→症状→调理</a>
+  <a href="#s8">轻中重分层</a>
+  <a href="#s9">产品全谱</a>
+  <a href="#s10">小程序</a>
+  <a href="#s11">转化路径</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-top">
+    <div class="hero-logo">何清医生 · 睡眠IP完整战略手册</div>
+    <div class="hero-meta">概念阶段 · 完整决策框架<br>2025年</div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-kicker">COMPLETE IP STRATEGY · 睡眠健康赛道</div>
+    <h1 class="hero-title">以<em>失眠</em>切入<br>以<em>中医</em>立本<br>以<em>体系</em>变现</h1>
+    <p class="hero-sub">身份定位 · 切入逻辑 · 爆款内容 · 辨证体系 · 产品全谱 · 小程序设计 · 完整变现路径</p>
+    <div class="hero-pills">
+      <span class="pill on">从肝论治失眠</span>
+      <span class="pill on">中医世家第三代</span>
+      <span class="pill on">名师嫡传</span>
+      <span class="pill">上中医硕士</span>
+      <span class="pill">治未病专家</span>
+      <span class="pill">朱氏头皮针</span>
+      <span class="pill">军旅背景</span>
+      <span class="pill">援滇支边</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><span class="hs-n">3亿+</span><span class="hs-l">中国失眠人群</span></div>
+    <div class="hs"><span class="hs-n">5</span><span class="hs-l">中医证型体系</span></div>
+    <div class="hs"><span class="hs-n">3</span><span class="hs-l">严重程度分级</span></div>
+    <div class="hs"><span class="hs-n">20+</span><span class="hs-l">产品形态选项</span></div>
+    <div class="hs"><span class="hs-n">6</span><span class="hs-l">个月变现周期</span></div>
+  </div>
+</section>
+
+<div class="strip">
+  <span>身份定位</span><span>·</span><span>睡眠切入</span><span>·</span>
+  <span>爆款引流</span><span>·</span><span>症状分型</span><span>·</span>
+  <span>分层调理</span><span>·</span><span>产品全谱</span><span>·</span>
+  <span>小程序</span><span>·</span><span>变现路径</span>
+</div>
+
+
+<!-- ══ S1: 身份定位 ══ -->
+<div id="s1" class="ch">
+  <span class="ch-n">01</span>
+  <div class="ch-tag">IP IDENTITY · 身份定位</div>
+  <h2 class="ch-title">你是谁？凭什么是你？</h2>
+  <p class="ch-desc">IP的本质是"认知占领"——让某一类用户一想到失眠就想到你。你的三层优势叠加，在整个睡眠赛道几乎找不到第二个人，这是天然的不可复制的壁垒。</p>
+</div>
+
+<div class="sec">
+  <div class="ip-grid">
+    <div class="ip-id">
+      <div class="ip-id-name">何清医生</div>
+      <div class="ip-id-sub">失眠从肝论治 · 中医世家第三代</div>
+      <div class="ip-attr"><div class="ip-attr-l">核心定位</div><div class="ip-attr-v">失眠从肝论治第一专科IP</div></div>
+      <div class="ip-attr"><div class="ip-attr-l">身份三角</div><div class="ip-attr-v">中医世家第三代 × 上中医硕士 × 全国名中医传承人嫡传</div></div>
+      <div class="ip-attr"><div class="ip-attr-l">专业壁垒</div><div class="ip-attr-v">从肝论治失眠 · 朱氏头皮针 · 治未病全程管理</div></div>
+      <div class="ip-attr"><div class="ip-attr-l">情感标签</div><div class="ip-attr-v">军人出身 · 援滇支边1774人次 · 抗疫先锋</div></div>
+      <div class="ip-attr"><div class="ip-attr-l">叙事主线</div><div class="ip-attr-v">「我跟随全国名中医传承人，专攻失眠从肝论治——我来告诉你，为什么你的失眠用安眠药治不好。」</div></div>
+    </div>
+    <div class="ip-advs">
+      <div class="ip-adv">
+        <div class="ip-adv-icon">一</div>
+        <div>
+          <div class="ip-adv-title">三代传承 · 无法复制的出身</div>
+          <div class="ip-adv-body">爷爷→父亲→何清，三代中医世家，父亲异地他乡靠口碑积累"挂满一整面墙的锦旗"。这个故事本身就是IP，有温度、可信度极高。市面上99%的中医博主没有这个背景，是天然差异化护城河。</div>
+          <div class="rb"><div class="rb-l">为什么这么做</div><div class="rb-t">用户信任中医的核心顾虑是"会不会是速成的"，三代传承直接解除这个疑虑。参考案例：@阿丹 同样以"中医世家"为定位，14万粉做出71.6万年销售额，家族背书是最强转化信任符号。</div></div>
+        </div>
+      </div>
+      <div class="ip-adv">
+        <div class="ip-adv-icon">二</div>
+        <div>
+          <div class="ip-adv-title">名师嫡传 · 专业壁垒最高</div>
+          <div class="ip-adv-body">跟随全国名中医王翘楚传承人徐建教授，系统掌握"失眠从肝论治"理论体系，参与国自然基金项目。这套理论是账号最核心的专业护城河，同赛道几乎无人有同等背景。</div>
+          <div class="rb"><div class="rb-l">为什么这么做</div><div class="rb-t">"从肝论治失眠"是高度专业化且有别于市面泛化"安神补血"的理论体系，用户听到会产生"原来还有这个维度"的认知冲击，是建立专业权威的最短路径。</div></div>
+        </div>
+      </div>
+      <div class="ip-adv">
+        <div class="ip-adv-icon">三</div>
+        <div>
+          <div class="ip-adv-title">有血有肉 · 情感共鸣最强</div>
+          <div class="ip-adv-body">投笔从戎、连续两年嘉奖、援滇任副主任、抗疫先锋——这些经历让你不只是会看诊的医生，而是有国家情怀、有真实经历的人。情感连接力远超普通科普账号。</div>
+          <div class="rb"><div class="rb-l">为什么这么做</div><div class="rb-t">用户在同等专业水平下，最终选择"他们喜欢的那个人"。军旅经历、援滇故事是强情感钩子，一旦用故事形式呈现，会大量产生"看哭了""好有温度"的评论，推高完播率和互动率。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ S2: 为什么睡眠 ══ -->
+<div id="s2" class="ch">
+  <span class="ch-n">02</span>
+  <div class="ch-tag">ENTRY POINT · 为什么是睡眠</div>
+  <h2 class="ch-title">为什么必须从睡眠切入？</h2>
+  <p class="ch-desc">不是因为你只懂睡眠，而是因为睡眠是你所有专长中，流量最大、转化最快、竞争缺口最明显的那一个交叉点。三条标准同时满足的赛道非常罕见。</p>
+</div>
+
+<div class="sec">
+  <div class="g3" style="gap:2px; margin-bottom:2px;">
+    <div class="c c-ink">
+      <span class="c-tag">流量维度</span>
+      <div class="c-title">搜索量第一的健康痛点</div>
+      <div class="c-body">"失眠怎么办"是小红书、抖音健康类长期高频搜索词。中国超3亿人存在睡眠障碍，用户主动搜索意愿极强，属于自带流量的刚需赛道。</div>
+    </div>
+    <div class="c c-ink">
+      <span class="c-tag">竞争维度</span>
+      <div class="c-title">专业缺口极大</div>
+      <div class="c-body">市面内容要么是西医向（褪黑素、睡眠卫生），要么是泛中医向（酸枣仁、泡脚）。真正能从中医辨证角度系统讲失眠、有名师理论支撑的账号，几乎没有。</div>
+    </div>
+    <div class="c c-ink">
+      <span class="c-tag">转化维度</span>
+      <div class="c-title">付费链路最短</div>
+      <div class="c-body">失眠患者痛苦清晰、诉求明确，从看内容到想预约的决策路径远比亚健康调理类短。失眠用户的付费意愿在健康赛道中属于最高级别。</div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="margin-top:40px;">目标用户细分 · 7类人群</div>
+  <table class="tbl">
+    <tr>
+      <th>人群</th><th>失眠主因</th><th>中医证型倾向</th><th>付费意愿</th><th>最适合的产品</th>
+    </tr>
+    <tr>
+      <td><strong>职场青年女性 25-40岁</strong> <span class="t g" style="display:inline-block;margin-left:6px;">优先</span></td>
+      <td>工作压力、焦虑、情绪压抑</td><td>肝郁型为主</td>
+      <td>高，愿为解决问题付费</td><td>代茶饮、调理课程、小程序测评</td>
+    </tr>
+    <tr>
+      <td><strong>更年期女性 45-55岁</strong> <span class="t g" style="display:inline-block;margin-left:6px;">优先</span></td>
+      <td>激素变化、潮热盗汗、情绪波动</td><td>阴虚火旺型为主</td>
+      <td>极高，长期困扰愿系统解决</td><td>系统调理方案、门诊、膏方</td>
+    </tr>
+    <tr>
+      <td><strong>产后女性</strong></td>
+      <td>哺乳、激素变化、照顾新生儿</td><td>气血亏虚型 + 心脾两虚型</td>
+      <td>高，身份特殊付费意愿强</td><td>安全调理方案、专项课程</td>
+    </tr>
+    <tr>
+      <td><strong>中老年 55岁+</strong></td>
+      <td>肾虚衰老、慢性病</td><td>心肾不交型</td>
+      <td>中等，受子女影响决策</td><td>中药调理、门诊、实物产品</td>
+    </tr>
+    <tr>
+      <td><strong>脑力劳动者 男女均有</strong></td>
+      <td>过度用脑、思虑过度</td><td>心脾两虚型</td>
+      <td>中高，接受系统调理</td><td>课程、调理套餐</td>
+    </tr>
+    <tr>
+      <td><strong>高净值人群</strong></td>
+      <td>多因素叠加，寻求系统解决</td><td>多证型混合</td>
+      <td>极高，愿意为个性化付高价</td><td>定制膏方、私人顾问</td>
+    </tr>
+    <tr>
+      <td><strong>学生 / 考研族</strong></td>
+      <td>考试压力、熬夜、焦虑</td><td>肝郁型 + 心脾两虚型</td>
+      <td>低，主要依赖免费内容</td><td>免费测评、引流用途</td>
+    </tr>
+  </table>
+
+  <div class="rb g" style="margin-top:16px;">
+    <div class="rb-l">核心结论</div>
+    <div class="rb-t">建议优先聚焦<strong>职场青年女性（25-40岁）</strong>：人群体量最大、肝郁型高度吻合、小红书+抖音覆盖精准、付费意愿强。<strong>更年期女性</strong>作为第二核心人群：付费意愿最强、转化为门诊最自然。</div>
+  </div>
+</div>
+
+
+<!-- ══ S3: 执行结构 ══ -->
+<div id="s3" class="ch">
+  <span class="ch-n">03</span>
+  <div class="ch-tag">EXECUTION STRUCTURE · 执行结构</div>
+  <h2 class="ch-title">整体执行漏斗</h2>
+  <p class="ch-desc">整个项目的执行逻辑是一条完整的用户教育漏斗。每个环节目标明确，前一步为后一步铺垫，不跳步，不乱序。</p>
+</div>
+
+<div id="s3-flow" style="background:var(--ink); padding:48px 64px;">
+  <div style="font-size:10px; letter-spacing:0.45em; color:rgba(255,255,255,0.28); text-transform:uppercase; margin-bottom:28px;">完整执行结构 · 七步漏斗</div>
+  <div style="display:flex; flex-direction:column; gap:3px;">
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(255,255,255,0.04); border-left:3px solid var(--gold);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:var(--gold-lt); opacity:0.5;">①</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:var(--gold-lt); margin-bottom:4px;">爆款引流</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">反常识/情绪共鸣/即时价值/临床故事，让陌生人停下来</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：公域曝光，每条追求单条最大传播</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,255,255,0.1);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:rgba(255,255,255,0.2);">②</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:white; margin-bottom:4px;">症状对号入座</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">用用户感受语言描述，让用户自我识别"说的就是我"</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：用户主动关注，开始追更</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,255,255,0.1);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:rgba(255,255,255,0.2);">③</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:white; margin-bottom:4px;">分型体系</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">五大中医证型深度讲解，从症状→病因→人群→调理→误区</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：建立专业权威，深度信任</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,255,255,0.1);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:rgba(255,255,255,0.2);">④</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:white; margin-bottom:4px;">分层调理方案</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">轻中重三级，对应不同干预强度，自然引导用户判断自己的位置</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：产生"我需要帮助"的意向</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(30,77,43,0.3); border-left:3px solid var(--sage);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:var(--sage);">⑤</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:white; margin-bottom:4px;">小程序测评</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">完成精准测评→证型+严重程度+个性化方案，漏斗最关键的收口</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：用户完成分层，精准推送产品</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,255,255,0.1);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:rgba(255,255,255,0.2);">⑥</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:white; margin-bottom:4px;">私域沉淀</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">进入微信社群，每日维温，用户分层管理，建立长期关系</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：提升复购，降低获客成本</div>
+    </div>
+    <div style="display:grid; grid-template-columns:40px 1fr 1fr; gap:16px; align-items:center; padding:16px 20px; background:rgba(184,134,11,0.15); border-left:3px solid var(--gold);">
+      <div style="font-family:'Playfair Display',serif; font-size:22px; color:var(--gold-lt);">⑦</div>
+      <div><div style="font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:var(--gold-lt); margin-bottom:4px;">变现成交</div><div style="font-size:12px; color:rgba(255,255,255,0.4);">门诊预约 / 课程 / 产品 / 1对1咨询，多产品分层承接</div></div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.3);">目标：规模化、可持续的商业变现</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ S4: 爆款逻辑 ══ -->
+<div id="s4" class="ch">
+  <span class="ch-n">04</span>
+  <div class="ch-tag">VIRAL LOGIC · 什么样的内容会爆</div>
+  <h2 class="ch-title">爆款不是碰运气，是有规律的系统工程</h2>
+  <p class="ch-desc">睡眠赛道的爆款内容，都集中在"情绪共鸣 × 认知颠覆 × 即时价值"这个三角区域内。四类公式，第一批10条选题，每条都有理由。</p>
+</div>
+
+<div class="sec">
+  <div class="vformula" style="margin-bottom:2px;">
+    <div class="vf-part"><div class="vf-l">情绪触发</div><div class="vf-v">强共鸣 / 强反常识</div></div>
+    <div class="vf-op">×</div>
+    <div class="vf-part"><div class="vf-l">即时价值</div><div class="vf-v">当下能用的方法</div></div>
+    <div class="vf-op">×</div>
+    <div class="vf-part"><div class="vf-l">身份认同</div><div class="vf-v">说的就是我</div></div>
+    <div class="vf-op">=</div>
+    <div class="vf-part"><div class="vf-l">病毒传播</div><div class="vf-v">收藏 + 转发 + 评论</div></div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:2px; margin-bottom:40px;">
+    <div class="mx">
+      <div class="mx-l"><div class="mx-ln">反常识型</div><div class="mx-ls">传播力最强</div></div>
+      <div class="mx-r">
+        <div class="mi"><span class="mi-n">01</span>失眠不是脑子的问题，是肝的问题——中医告诉你被忽视的真相</div>
+        <div class="mi"><span class="mi-n">02</span>安眠药越吃越依赖，背后的原因你可能从没想过</div>
+        <div class="mi"><span class="mi-n">03</span>酸枣仁吃了没用？因为90%的人根本买错了型</div>
+        <div class="rb"><div class="rb-l">为什么这类内容爆</div><div class="rb-t">反常识激活"信息不对称焦虑"，用户会主动转发给身边失眠的人。抖音算法对高评论率内容加权，反常识天然引发争议和讨论，评论区越活跃推流越多。</div></div>
+      </div>
+    </div>
+    <div class="mx mx-alt">
+      <div class="mx-l"><div class="mx-ln">情绪共鸣型</div><div class="mx-ls">完播率最高</div></div>
+      <div class="mx-r">
+        <div class="mi"><span class="mi-n">04</span>失眠的人有多痛苦，只有经历过的人才知道——写给3亿睡不着的中国人</div>
+        <div class="mi"><span class="mi-n">05</span>凌晨3点还没睡着，你的身体正在经历什么</div>
+        <div class="rb"><div class="rb-l">为什么这类内容爆</div><div class="rb-t">用户会反复看"说出自己感受"的内容，完播率极高。小红书此类内容收藏量是普通内容3-5倍，评论区"说的就是我"会大量刷屏推高互动率。</div></div>
+      </div>
+    </div>
+    <div class="mx">
+      <div class="mx-l"><div class="mx-ln">即时价值型</div><div class="mx-ls">收藏率最高</div></div>
+      <div class="mx-r">
+        <div class="mi"><span class="mi-n">06</span>今晚睡前按这3个穴位，肝郁型失眠有效率超高（附穴位图）</div>
+        <div class="mi"><span class="mi-n">07</span>失眠体质自测5问：30秒判断你是哪型（文末对照）</div>
+        <div class="mi"><span class="mi-n">08</span>睡不着别数羊，试试这个中医调息法，20分钟入睡</div>
+        <div class="rb"><div class="rb-l">为什么这类内容爆</div><div class="rb-t">用户睡前刷手机刷到可以立刻用的方法，收藏率极高。收藏率是平台给流量的核心指标，高收藏=持续推流=长尾流量。@是辰不是晨ii 靠此类内容积累199.5万粉丝。</div></div>
+      </div>
+    </div>
+    <div class="mx mx-alt">
+      <div class="mx-l"><div class="mx-ln">权威故事型</div><div class="mx-ls">信任度最强</div></div>
+      <div class="mx-r">
+        <div class="mi"><span class="mi-n">09</span>3剂中药利尿从100ml到1300ml：我亲历的真实案例</div>
+        <div class="mi"><span class="mi-n">10</span>跟全国名中医传承人学了8年，我对失眠最深的认知只有这一句话</div>
+        <div class="rb"><div class="rb-l">为什么这类内容爆</div><div class="rb-t">真实临床案例有强烈戏剧张力（困境→意外转折→结果），是人类大脑最容易记忆的信息结构。「西医无效→中医有效」的反转传播性尤强，会引发强烈探究欲和主动分享。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rb" style="border-color:var(--red);">
+    <div class="rb-l" style="color:var(--red);">爆款内容的钩子设计</div>
+    <div class="rb-t">每条爆款内容结尾必须埋入系列钩子：「想知道你是哪种失眠类型？我接下来做5期详细讲解，关注不迷路」——把爆款流量转化为系列内容的精准粉丝。这是冷启动阶段最关键的留存动作，不做钩子等于白白浪费每一个看完的人。</div>
+  </div>
+</div>
+
+
+<!-- ══ S5: 失眠原因细分 ══ -->
+<div id="s5" class="ch">
+  <span class="ch-n">05</span>
+  <div class="ch-tag">CAUSE SEGMENTATION · 按失眠原因细分</div>
+  <h2 class="ch-title">用西医语言做入口，用中医证型建壁垒</h2>
+  <p class="ch-desc">用户不会用中医术语搜索，他们用自己的感受搜索。内容策略的关键是：用西医症状语言做入口，用中医证型建立专业壁垒，完成从"用户语言"到"你的语言"的过渡。</p>
+</div>
+
+<div class="sec">
+  <div class="g3" style="gap:2px;">
+    <div class="c c-warm">
+      <span class="c-tag">心理情绪类 · 最大流量</span>
+      <div class="c-title">焦虑 / 压力 / 抑郁引起</div>
+      <div class="c-body">最大用户群体，搜索量最高。对应中医肝郁型为主，内容切入点最丰富，用户共鸣最强，付费转化最快。</div>
+      <div class="tags"><span class="t g">人群最大</span><span class="t g">共鸣最强</span><span class="t g">转化最快</span></div>
+    </div>
+    <div class="c">
+      <span class="c-tag">生理节律类</span>
+      <div class="c-title">熬夜 / 时差 / 作息紊乱</div>
+      <div class="c-body">年轻人居多，多为短期失眠，自我调节意愿强。内容以实用方法为主，适合做引流内容，付费意愿相对低。</div>
+      <div class="tags"><span class="t y">短期为主</span><span class="t y">引流用途</span></div>
+    </div>
+    <div class="c c-warm">
+      <span class="c-tag">体质衰退类 · 高付费</span>
+      <div class="c-title">更年期 / 肾虚 / 气血不足</div>
+      <div class="c-body">中老年女性为主，长期慢性失眠，付费意愿极强，愿意系统调理。对应阴虚火旺、心肾不交型。</div>
+      <div class="tags"><span class="t g">付费最强</span><span class="t g">长期复购</span></div>
+    </div>
+    <div class="c">
+      <span class="c-tag">疾病继发类</span>
+      <div class="c-title">慢性病 / 疼痛 / 药物副作用</div>
+      <div class="c-body">需要专业医疗介入，门诊转化率极高。内容需强调专业性，适合做权威背书类内容。</div>
+      <div class="tags"><span class="t g">门诊转化高</span><span class="t r">内容需谨慎</span></div>
+    </div>
+    <div class="c c-warm">
+      <span class="c-tag">特殊生理期 · 蓝海</span>
+      <div class="c-title">产后 / 孕期 / 经前</div>
+      <div class="c-body">特殊人群，内容需专业且安全，用户付费意愿强，口碑传播快。是被主流内容忽视的蓝海细分，竞争极小。</div>
+      <div class="tags"><span class="t g">蓝海</span><span class="t g">口碑传播强</span></div>
+    </div>
+    <div class="c">
+      <span class="c-tag">环境行为类</span>
+      <div class="c-title">噪音 / 光线 / 手机蓝光</div>
+      <div class="c-body">属于轻度失眠，改变环境即可改善，中医介入空间有限。适合做引流内容，不适合作为核心赛道。</div>
+      <div class="tags"><span class="t y">引流用途</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ S6: 肝的八证三型 ══ -->
+<div id="s6" class="ch">
+  <span class="ch-n">06</span>
+  <div class="ch-tag">TCM SYNDROMES · 从肝论治失眠体系</div>
+  <h2 class="ch-title">肝的八证三型 · 最核心的专业资产</h2>
+  <p class="ch-desc">这是整个IP最核心的专业壁垒。失眠从肝论治，分为三大类型：肝实证（亢、郁、火）、肝虚证（肝亢肾虚）、肝脏影响他脏证（犯胃、犯心、心虚胆怯、肝气偏旺），共八个证型。每型都用用户听得懂的语言解释，是内容创作和产品设计的底层体系。</p>
+</div>
+
+<div class="sec">
+
+<!-- 三型分类总览 -->
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:2px;">
+  <div class="c c-ink">
+    <span class="c-tag">第一类 · 肝实证</span>
+    <div class="c-title">肝气有余、上亢有火</div>
+    <div class="c-body">肝阳上亢型 · 肝郁瘀阻型 · 肝郁化火型<br><br>特征：大脑停不下来、烦躁易怒、面红头痛。这类人"不是睡不够，是停不下来"。内容流量最大，用户共鸣最强。</div>
+  </div>
+  <div class="c c-moss">
+    <span class="c-tag">第二类 · 肝虚证</span>
+    <div class="c-title">肝亢肾虚 · 上实下虚</div>
+    <div class="c-body">肝亢肾虚型<br><br>特征：表面上亢，根部不足，头晕耳鸣、腰膝酸软、手脚心热。多见于长期透支的中年人群。付费意愿高，转化为门诊最自然。</div>
+  </div>
+  <div class="c c-gold">
+    <span class="c-tag">第三类 · 肝影响他脏</span>
+    <div class="c-title">肝木克土、肝火扰心</div>
+    <div class="c-body">肝郁犯胃型 · 肝郁犯心型 · 心虚胆怯型 · 肝气偏旺型<br><br>特征：失眠伴随其他系统症状（胃、心、胆），是最容易被西医误诊的类型。专业壁垒最高，内容差异化最强。</div>
+  </div>
+</div>
+
+<!-- 八个证型详细展开 -->
+
+<!-- 1. 肝阳上亢型 -->
+<div class="type-card" style="margin-top:16px;">
+  <div class="type-h" style="background:#fff8e1;">
+    <span class="type-badge" style="background:#fff3cd;color:#7a5c00;">实证 · 最高频</span>
+    <div class="type-name">① 肝阳上亢型</div>
+    <div class="type-sub">压力型失眠——你的大脑一直在高速运转</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">入睡困难脑子像放电影、头痛头晕（情绪激动后加重）、面部容易发红、血压偏高、脾气急躁一点就着</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像一直踩油门的汽车——肝阳气过旺，气血往上冲，就像蒸汽顶开壶盖。"肝藏魂"，魂魄不宁所以停不下来</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">长期精神紧张 / 作息不规律 / 情绪压抑怒气未释 / 天生肝木偏旺体质</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">平肝潜阳，让上亢的气血降下来。菊花茶、决明子茶 / 放松训练冥想 / 避免剧烈运动 / 11点前入睡</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">大脑一直在转停不下来怎么办</span>
+      <span class="t">为什么压力越大越睡不着？肝的原理</span>
+      <span class="t">头痛+失眠同时出现意味着什么</span>
+      <span class="t">血压偏高人群的失眠怎么调</span>
+      <span class="t r">反常识：脾气越急的人越需要先治肝</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 2. 肝郁瘀阻型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#fce4ec;">
+    <span class="type-badge" style="background:#f8bbd0;color:#880e4f;">实证</span>
+    <div class="type-name">② 肝郁瘀阻型</div>
+    <div class="type-sub">情绪型失眠——你的心里堵着一口气</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">躺下反复想事情、胸闷两肋胀痛像有东西压着、面色暗沉眼眶周围黑眼圈、喜欢叹气、情绪压抑</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像一条被堵住的小河——肝气郁结，时间久了气血运行受阻形成"瘀阻"，堵住的地方就是你胸口那口说不出来的气</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">习惯把不开心憋心里 / 很少表达真实感受 / 久坐少动 / 长期工作家庭人际压力</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">疏肝解郁，活血化瘀。玫瑰花茶陈皮 / 瑜伽拉伸八段锦 / 角调音乐 / 学会倾诉表达</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">你的失眠是因为心里堵着一口气吗？</span>
+      <span class="t">黑眼圈+失眠是同一个原因导致的</span>
+      <span class="t">爱叹气的人为什么睡不好</span>
+      <span class="t">疏肝活血茶：玫瑰+陈皮+山楂的搭配</span>
+      <span class="t r">情绪压抑不发泄，用什么药都没用</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 3. 肝郁化火型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#ffebee;">
+    <span class="type-badge" style="background:#ffcdd2;color:#c62828;">实证 · 高爆款潜力</span>
+    <div class="type-name">③ 肝郁化火型</div>
+    <div class="type-sub">燥热型失眠——你的身体里有一把火</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">心烦意乱躺下就烦躁、口苦咽干（尤其早上醒来）、情绪像火山、睡眠浅多梦甚至噩梦</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像烧得过热的机器——肝郁久了郁而化火，这把火往上冲扰动心神，让你根本静不下来</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">情绪压抑太久没有疏导 / 爱吃辛辣油炸烧烤 / 长期熬夜伤阴 / 压力没有有效释放</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">清肝泻火，疏肝解郁。菊花薄荷茶绿豆汤 / 少吃辛辣油腻 / 11点前入睡养阴 / 找健康宣泄方式</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">口苦+多噩梦：你的肝已经化火了</span>
+      <span class="t">越压抑情绪越睡不好，因为郁久必化火</span>
+      <span class="t">为什么吃辣的人更容易失眠</span>
+      <span class="t">清肝火代茶饮：菊花+薄荷+决明子</span>
+      <span class="t r">反常识：治这型失眠先戒掉这3种食物</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 4. 肝亢肾虚型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#e8eaf6;">
+    <span class="type-badge" style="background:#c5cae9;color:#1a237e;">虚证 · 高付费意愿</span>
+    <div class="type-name">④ 肝亢肾虚型</div>
+    <div class="type-sub">透支型失眠——你的身体在发出警报</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">头晕耳鸣记忆力下降、腰膝酸软下肢无力、五心烦热手脚心发热、失眠健忘精力不济</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像一棵根系不足的树——肾水不足无法涵养肝木，导致"上实下虚"：头脑亢奋，身体却已经掏空</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">长期工作生活透支 / 长期熬夜肾精亏损 / 用脑过度暗耗肾精 / 年龄增长肾气自然衰退</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">滋肾养肝，引火归元。黑芝麻枸杞桑葚 / 11点前入睡 / 八段锦太极拳 / 涌泉穴按摩温水泡脚</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">表面睡不着，其实是身体已经被掏空了</span>
+      <span class="t">头晕+耳鸣+失眠同时出现：肾在向你求救</span>
+      <span class="t">中年人失眠和年轻人完全不是一回事</span>
+      <span class="t">滋肾养肝的食疗方：枸杞桑葚黑芝麻怎么搭</span>
+      <span class="t r">引火归元：为什么涌泉穴是失眠的急救穴</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 5. 肝郁犯胃型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#f1f8e9;">
+    <span class="type-badge" style="background:#dcedc8;color:#1b5e20;">影响他脏</span>
+    <div class="type-name">⑤ 肝郁犯胃型</div>
+    <div class="type-sub">胃不和型失眠——你的胃在影响你的睡眠</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">胃部胀闷饭后不舒服、反酸嗳气影响入睡、食欲不佳或暴饮暴食、容易被胃部不适惊醒</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">"肝木克脾土"——情绪一紧张胃就不舒服，胃不和则卧不安。你的失眠问题根源其实在情绪，胃是被波及的</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">压力大时胃不舒服 / 饮食不规律饥一顿饱一顿 / 肝气郁结传导到胃 / 久坐脾胃运化减弱</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">疏肝和胃，调和肝脾。山药薏米陈皮 / 规律饮食 / 玫瑰花茶佛手 / 饭后散步</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">胃胀+失眠：你以为是两个问题，其实是一个</span>
+      <span class="t">为什么压力大时胃先反应</span>
+      <span class="t">反酸嗳气的人为什么更难睡着</span>
+      <span class="t">健脾疏肝代茶饮：山药+陈皮+玫瑰</span>
+      <span class="t r">胃不好治失眠：先从这一件事改变</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 6. 肝郁犯心型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#e3f2fd;">
+    <span class="type-badge" style="background:#bbdefb;color:#0d47a1;">影响他脏</span>
+    <div class="type-name">⑥ 肝郁犯心型</div>
+    <div class="type-sub">心累型失眠——你的心神无法安宁</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">胸闷心悸感觉心跳不规律、心烦不安坐立不安、多梦易醒睡眠质量差、情绪敏感容易焦虑</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像过度运转的发动机——肝郁日久气机不畅，向上影响心脏。心主神明，心神被扰就无法获得真正安宁</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">长期过度担忧未来 / 思虑过度心神耗损 / 情绪压抑肝气上扰心神 / 身心没有得到充分放松</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">疏肝解郁，养心安神。莲子百合小麦 / 冥想放松 / 宫调音乐《紫竹调》/ 睡前远离电子设备</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">心跳不规律+失眠：不只是心脏的问题</span>
+      <span class="t">为什么焦虑的人越想放松越睡不着</span>
+      <span class="t">多梦易醒和心神不安是同一个根</span>
+      <span class="t">养心安神食疗方：百合+莲子+小麦</span>
+      <span class="t r">中医五音疗法：宫调音乐为什么能助眠</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 7. 心虚胆怯型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#f3e5f5;">
+    <span class="type-badge" style="background:#e1bee7;color:#4a148c;">影响他脏</span>
+    <div class="type-name">⑦ 心虚胆怯型</div>
+    <div class="type-sub">敏感型失眠——你的神经绷得太紧</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">一点动静就醒、多梦易醒睡眠质量差、心悸胆怯坐立不安、多疑善虑缺乏安全感</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像过度敏感的警报器——心主神明、胆主决断。心神不足胆气虚弱时，你会变得特别敏感，容易受惊，很难真正放松</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">先天胆小敏感体质 / 过去的惊吓经历 / 气血不足心胆失养 / 长期处于紧张状态</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">益气镇惊，安神定志。龙眼肉红枣小麦 / 规律作息建立安全感 / 渐进放松 / 羽调音乐《梅花三弄》</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">一点声音就醒：你是心虚胆怯型失眠吗</span>
+      <span class="t">为什么有些人特别容易受惊吓</span>
+      <span class="t">多疑善虑的人睡眠为什么特别浅</span>
+      <span class="t">安神定志食疗：龙眼+红枣+小麦</span>
+      <span class="t r">羽调音乐助眠：中医五音疗法的原理</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- 8. 肝气偏旺型 -->
+<div class="type-card" style="margin-top:2px;">
+  <div class="type-h" style="background:#e8f5e9;">
+    <span class="type-badge" style="background:#c8e6c9;color:#1b5e20;">体质型 · 轻度</span>
+    <div class="type-name">⑧ 肝气偏旺型</div>
+    <div class="type-sub">活跃型失眠——你的身体节奏太快</div>
+  </div>
+  <div style="padding:22px 30px; background:white;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; margin-bottom:16px;">
+      <div>
+        <div class="trow-l">用户自述症状</div>
+        <div class="trow-v">入睡需要一些时间、睡眠较浅容易受干扰、多梦但不影响白天精力、情绪容易波动</div>
+      </div>
+      <div>
+        <div class="trow-l">身体机制（用户语言）</div>
+        <div class="trow-v">就像一台转速偏高的机器——天生肝木偏旺，肝气比较活跃。精力充沛思维敏捷，但大脑在不该兴奋时也保持清醒</div>
+      </div>
+      <div>
+        <div class="trow-l">形成原因</div>
+        <div class="trow-v">先天肝气偏旺体质 / 生活节奏快 / 很少给自己放空时间 / 睡眠时间不固定</div>
+      </div>
+      <div>
+        <div class="trow-l">调理方向</div>
+        <div class="trow-v">疏肝理气，调和阴阳。玫瑰花茶陈皮 / 冥想深呼吸 / 适度运动消耗精力 / 固定睡眠时间</div>
+      </div>
+    </div>
+    <div><div class="trow-l" style="margin-bottom:6px;">内容角度</div>
+    <div class="tags">
+      <span class="t g">精力旺盛的人为什么反而睡不好</span>
+      <span class="t">这种失眠不是病，是体质——如何和平相处</span>
+      <span class="t">天生睡眠浅的人，可以通过调理改善吗</span>
+      <span class="t">疏肝理气日常方：玫瑰+陈皮+薄荷</span>
+      <span class="t r">固定作息时间比任何药都有效的原理</span>
+    </div></div>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ══ S7: 症状→证型 ══ -->
+<div id="s7" class="ch">
+  <span class="ch-n">07</span>
+  <div class="ch-tag">SYMPTOM MAP · 从用户语言入口到中医证型</div>
+  <h2 class="ch-title">用户怎么描述，你怎么接住</h2>
+  <p class="ch-desc">这是内容创作最实用的一张映射表。用户用自己的感受语言搜索，你的内容用这些语言做标题，进来之后再引导他们认识自己的证型。</p>
+</div>
+
+<div class="sec">
+  <table class="tbl">
+    <tr>
+      <th>用户自述症状（搜索语言）</th>
+      <th>对应证型</th>
+      <th>内容标题切入方式</th>
+      <th>调理核心方向</th>
+    </tr>
+    <tr><td>睡前脑子停不下来、越想越清醒</td><td><strong>肝郁型</strong></td><td>「为什么越努力入睡越睡不着？」</td><td>疏肝解郁</td></tr>
+    <tr><td>容易烦躁发火、叹气、胁肋胀</td><td><strong>肝郁型</strong></td><td>「情绪差的人失眠，根本原因在肝」</td><td>疏肝解郁</td></tr>
+    <tr><td>月经前后失眠加重</td><td><strong>肝郁型</strong></td><td>「女生为什么经前特别容易睡不好」</td><td>疏肝调经</td></tr>
+    <tr><td>半夜容易惊醒，很难再睡着</td><td><strong>心脾两虚型</strong></td><td>「半夜惊醒不是做噩梦那么简单」</td><td>补益心脾</td></tr>
+    <tr><td>白天犯困，晚上睡不着</td><td><strong>心脾两虚型</strong></td><td>「白天困晚上睡不着的恶性循环」</td><td>补心健脾</td></tr>
+    <tr><td>手脚心发热，后半夜容易醒</td><td><strong>阴虚火旺型</strong></td><td>「手脚心热睡不着，身体在告诉你什么」</td><td>滋阴降火</td></tr>
+    <tr><td>更年期潮热、盗汗、失眠</td><td><strong>阴虚火旺型</strong></td><td>「更年期失眠为什么越补越严重」</td><td>滋阴清热安神</td></tr>
+    <tr><td>耳鸣、腰酸、几乎彻夜不睡</td><td><strong>心肾不交型</strong></td><td>「耳鸣+失眠+腰酸同时出现，中医怎么看」</td><td>交通心肾</td></tr>
+    <tr><td>梦多梦乱，口苦，痰多</td><td><strong>痰热扰心型</strong></td><td>「梦多梦乱不是脑子活跃，是痰在作怪」</td><td>清热化痰</td></tr>
+    <tr><td>越补越睡不好，越吃越上火</td><td><strong>痰热/阴虚</strong></td><td>「为什么吃了越多补品，失眠反而更严重」</td><td>辨证施治</td></tr>
+    <tr><td>产后睡不着，睡着了也浅</td><td><strong>气血亏虚型</strong></td><td>「产后失眠的妈妈们，你们真的辛苦了」</td><td>益气补血</td></tr>
+    <tr><td>长期吃安眠药停不下来</td><td><strong>多型</strong></td><td>「安眠药依赖，中医有没有出路」</td><td>综合辨证</td></tr>
+  </table>
+</div>
+
+
+<!-- ══ S8: 轻中重分层 ══ -->
+<div id="s8" class="ch">
+  <span class="ch-n">08</span>
+  <div class="ch-tag">SEVERITY LEVELS · 轻中重三级分层</div>
+  <h2 class="ch-title">轻中重三级 · 对应不同干预策略</h2>
+  <p class="ch-desc">严重程度分层决定了调理方案的复杂程度，也决定了内容引导用户去哪个产品。这个分层是整个变现漏斗最自然的分流机制，不需要硬推，用户自己会判断。</p>
+</div>
+
+<div class="sec">
+  <div class="sv">
+    <div class="sv-c">
+      <div class="sv-h sv-h-1">
+        <span class="sv-badge svb-1">轻度失眠</span>
+        <div class="sv-name">偶发性 · 可自调</div>
+        <div class="sv-sub">持续少于1个月 / 每周少于3次</div>
+      </div>
+      <div class="sv-body">
+        <div><div class="sv-rl">典型表现</div><div class="sv-rv">压力事件引起、白天基本正常、偶尔入睡困难或早醒、不影响主要功能</div></div>
+        <div><div class="sv-rl">可用调理方式</div><div class="sv-rv">穴位按摩 · 食疗代茶饮 · 作息调整 · 情绪管理 · 睡前仪式 · 足浴泡脚</div></div>
+        <div><div class="sv-rl">内容策略</div><div class="sv-rv">即时价值型，提供当晚就能用的方法，高收藏率，最大化引流作用</div></div>
+        <div><div class="sv-rl">产品承接</div><div class="tags"><span class="t g">免费测评</span><span class="t g">代茶饮</span><span class="t g">工具包29-99元</span></div></div>
+        <div><div class="sv-rl">转化引导</div><div class="sv-rv">测评结果页给出7天自调方案 + 推荐对应证型代茶饮</div></div>
+      </div>
+    </div>
+    <div class="sv-c">
+      <div class="sv-h sv-h-2">
+        <span class="sv-badge svb-2">中度失眠</span>
+        <div class="sv-name">持续性 · 需系统调理</div>
+        <div class="sv-sub">持续1-3个月 / 每周3次以上</div>
+      </div>
+      <div class="sv-body">
+        <div><div class="sv-rl">典型表现</div><div class="sv-rv">入睡困难或维持困难、白天疲劳、注意力下降、开始影响工作生活</div></div>
+        <div><div class="sv-rl">可用调理方式</div><div class="sv-rv">中药颗粒剂 · 针灸 / 头皮针 · 耳穴压豆 · 艾灸（辨证使用）· 系统饮食调整 · 情志疏导</div></div>
+        <div><div class="sv-rl">内容策略</div><div class="sv-rv">证型深度讲解，建立"不系统调理会加重"的认知，引导进入付费体系</div></div>
+        <div><div class="sv-rl">产品承接</div><div class="tags"><span class="t y">付费课程199-699元</span><span class="t y">调理方案订阅</span><span class="t y">线上问诊</span></div></div>
+        <div><div class="sv-rl">转化引导</div><div class="sv-rv">测评结果页推荐21天调理课程或线上问诊预约，强调"越拖调理难度越大"</div></div>
+      </div>
+    </div>
+    <div class="sv-c">
+      <div class="sv-h sv-h-3">
+        <span class="sv-badge svb-3">重度失眠</span>
+        <div class="sv-name">慢性 · 需专业介入</div>
+        <div class="sv-sub">超过3个月 / 严重影响日常</div>
+      </div>
+      <div class="sv-body">
+        <div><div class="sv-rl">典型表现</div><div class="sv-rv">几乎无法正常入睡、严重影响白天功能、伴焦虑抑郁、已在使用安眠药</div></div>
+        <div><div class="sv-rl">可用调理方式</div><div class="sv-rv">门诊面诊 + 中药处方 · 针灸外治（含头皮针）· 必要时中西医结合 · 心理支持并行</div></div>
+        <div><div class="sv-rl">内容策略</div><div class="sv-rv">真实案例故事，展示专业临床能力，明确说明"这种程度需要专业干预"</div></div>
+        <div><div class="sv-rl">产品承接</div><div class="tags"><span class="t r">门诊预约</span><span class="t r">1对1咨询399-1999元</span><span class="t r">私人顾问</span></div></div>
+        <div><div class="sv-rl">转化引导</div><div class="sv-rv">测评结果页直接给出预约入口，强调"越拖越难治"，降低预约门槛</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ S9: 产品全谱 ══ -->
+<div id="s9" class="ch">
+  <span class="ch-n">09</span>
+  <div class="ch-tag">PRODUCT SPECTRUM · 可商业化产品全谱</div>
+  <h2 class="ch-title">7大类 · 全品类产品决策表</h2>
+  <p class="ch-desc">从干预强度最低到最高，从轻资产到重资产，从C端到B端——穷尽所有可能的产品形态，标注启动门槛、定价区间和启动时机，供筛选决策。不是每个都要做，是让你知道所有选项在哪里。</p>
+</div>
+
+<div class="sec">
+
+  <!-- 食品饮品 -->
+  <div class="prod-cat">
+    <div class="prod-cat-header">
+      <div class="prod-cat-num">一</div>
+      <div>
+        <div class="prod-cat-title">食品与饮品类</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">门槛最低 · 复购最高 · 食品备案 · 无药品监管</div>
+      </div>
+      <div class="prod-cat-sub">代工厂轻资产起步</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">证型化代茶饮</div>
+        <span class="prod-item-price">38-88元/盒</span>
+        <div class="prod-item-body">按证型设计5款配方（肝郁疏肝茶/心脾补益茶/滋阴安神茶等），代工厂OEM生产，食品备案。有中医背书的证型代茶饮是市面空白，溢价空间大。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">核心产品</span><span class="t g">高复购</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">功能性固体饮料</div>
+        <span class="prod-item-price">50-150元</span>
+        <div class="prod-item-body">酸枣仁粉、百合莲子粉、玫瑰阿胶粉，冲泡方便，适合年轻用户。形态比茶包更时尚，适合小红书种草。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">中等门槛</span>
+        <div class="prod-item-name">节气养生礼盒</div>
+        <span class="prod-item-price">100-300元</span>
+        <div class="prod-item-body">以节气为主题，春季疏肝礼盒/冬季补肾礼盒，包含代茶饮+食疗食材+调理手册。强送礼场景，客单价高。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t y">送礼场景</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-easy">零门槛</span>
+        <div class="prod-item-name">药食同源零食</div>
+        <span class="prod-item-price">30-80元</span>
+        <div class="prod-item-body">茯苓糕、百合糕、桂圆莲子糕，国潮养生食品赛道增长快，适合作为引流低客单产品，提升购买频次。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">需备案</span>
+        <div class="prod-item-name">保健品/膳食补充剂</div>
+        <span class="prod-item-price">100-300元</span>
+        <div class="prod-item-body">片剂或胶囊，成分包括GABA、L-茶氨酸、5-HTP、褪黑素、镁元素等。需保健食品备案，门槛较高，但客单价高、复购稳定。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t y">需注册备案</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-med">中等门槛</span>
+        <div class="prod-item-name">功能性饮料</div>
+        <span class="prod-item-price">15-30元/瓶</span>
+        <div class="prod-item-body">褪黑素饮料、GABA饮料、茶氨酸饮料，年轻人接受度高，但竞争已激烈，需要专业背书做差异化。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中药调理类 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:var(--moss);">
+      <div class="prod-cat-num">二</div>
+      <div>
+        <div class="prod-cat-title">中药与调理类</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">你的核心专业优势 · 最强变现壁垒 · 无法被复制</div>
+      </div>
+      <div class="prod-cat-sub">最高变现天花板</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-now">门诊即可做</span>
+        <div class="prod-item-name">中药饮片/配方颗粒处方</div>
+        <span class="prod-item-price">门诊收费</span>
+        <div class="prod-item-body">针对不同证型开具个性化处方，门诊最核心治疗形式。内容做流量入口，私域承接，引导预约，最合规最直接的变现路径。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">最合规</span><span class="t g">最直接</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-hard">秋冬开放</span>
+        <div class="prod-item-name">定制膏方</div>
+        <span class="prod-item-price">500-2000元/人</span>
+        <div class="prod-item-body">一人一方，根据体质和证型定制，熬制成膏，每年秋冬开方。最高客单价产品，复购率高，用户黏性极强，是中医变现的皇冠。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">最高客单</span><span class="t g">高复购</span></div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">证型定制代茶饮包</div>
+        <span class="prod-item-price">58-128元</span>
+        <div class="prod-item-body">区别于标准化代茶饮，根据用户测评结果给出个性化配方，代工厂定制分装。"个性化定制"比标准化溢价空间大得多，是你的差异化核心。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">强差异化</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-easy">轻资产</span>
+        <div class="prod-item-name">安神香囊 / 枕包</div>
+        <span class="prod-item-price">20-60元</span>
+        <div class="prod-item-body">艾叶、薰衣草、合欢花、远志等安神药材填充，放枕边使用。制作门槛低，适合作为礼盒配件，也可单独售卖，是复购最高的配件产品。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">证型中药足浴包</div>
+        <span class="prod-item-price">25-60元/包</span>
+        <div class="prod-item-body">泡脚助眠是大众认知度最高的中医外治法。按证型设计：肝郁型用玫瑰艾叶配方，阴虚型用知母黄柏配方。市场大，有专业背书的品牌极少。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">大众认知高</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-easy">轻资产</span>
+        <div class="prod-item-name">穴位贴 / 耳穴贴</div>
+        <span class="prod-item-price">20-55元</span>
+        <div class="prod-item-body">贴敷神门、心俞、涌泉等穴位，操作简单，用户接受度高。适合作为引流低价产品，刺激首次购买，培养使用习惯。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数字产品 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:#1a3550;">
+      <div class="prod-cat-num">三</div>
+      <div>
+        <div class="prod-cat-title">数字产品与知识付费</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">零边际成本 · 复利最高 · 做一次卖无数次</div>
+      </div>
+      <div class="prod-cat-sub">最高ROI产品线</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-now">最优先做</span>
+        <div class="prod-item-name">失眠体质精准测评</div>
+        <span class="prod-item-price">基础免费 / 精准版9.9-29元</span>
+        <div class="prod-item-body">10-15道症状语言问题→输出证型+严重程度+个性化调理建议。基础测评免费获客，精准报告付费解锁。整个体系的流量入口和转化核心。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">流量入口</span><span class="t g">转化核心</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-easy">零成本</span>
+        <div class="prod-item-name">轻量工具包PDF</div>
+        <span class="prod-item-price">29-99元</span>
+        <div class="prod-item-body">体质报告+各证型食疗方+穴位图解+21天打卡表，一次制作，无限售卖，零边际成本。适合作为知识付费入门款，降低首次付费门槛。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">3个月后</span>
+        <div class="prod-item-name">21天失眠调理训练营</div>
+        <span class="prod-item-price">299-699元</span>
+        <div class="prod-item-body">视频课+打卡+社群+答疑，有陪伴感，完课率高，口碑传播强。私域内先内测50人，收集反馈后公开上线，首批折扣激励。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">主力付费产品</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-med">3个月后</span>
+        <div class="prod-item-name">分证型精讲课</div>
+        <span class="prod-item-price">199-499元/型</span>
+        <div class="prod-item-body">按肝郁/心脾/阴虚等分模块，用户只买自己那型，决策门槛低，系列化设计鼓励多次购买。免费内容讲"是什么"，课程讲"你具体怎么做"。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">小程序上线后</span>
+        <div class="prod-item-name">调理方案月度订阅</div>
+        <span class="prod-item-price">19-49元/月</span>
+        <div class="prod-item-body">按月付费，节气调理建议+食疗方更新+每日提醒+社群优先回复。建立之后是最稳定的现金流，用户惯性强，续费率高。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">稳定现金流</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-hard">5万粉后</span>
+        <div class="prod-item-name">年费会员订阅</div>
+        <span class="prod-item-price">299-599元/年</span>
+        <div class="prod-item-body">会员享有：每月一次线上答疑 + 节气方案推送 + 课程库全量访问 + 社群优先权。体量足够后建立，续费率极高。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">2万粉后</span>
+        <div class="prod-item-name">五音助眠音频</div>
+        <span class="prod-item-price">单首9.9 / 会员权益</span>
+        <div class="prod-item-body">中医五音疗法，按证型制作助眠音频（肝郁型：角音调肝/心脾虚：宫音补脾）。市面几乎没有专业医生在做，是高度差异化的内容产品。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">空白赛道</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 医疗服务 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:var(--red);">
+      <div class="prod-cat-num">四</div>
+      <div>
+        <div class="prod-cat-title">专业医疗服务类</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">你独有的合规变现优势 · 普通博主做不了</div>
+      </div>
+      <div class="prod-cat-sub">最高壁垒</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">线上图文问诊</div>
+        <span class="prod-item-price">30-100元/次</span>
+        <div class="prod-item-body">好大夫在线/京东健康/微医入驻，从内容引流过来的用户转化率远高于平台自然流量。有执业医师资质，是合规变现最直接的路径。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">最合规</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">线上视频问诊</div>
+        <span class="prod-item-price">100-300元/次</span>
+        <div class="prod-item-body">30分钟视频沟通，可以望神色、观舌象，比图文更接近面诊效果。私域用户中高意向人群最自然的付费路径。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">2万粉后</span>
+        <div class="prod-item-name">1对1体质辨识咨询</div>
+        <span class="prod-item-price">399-1999元</span>
+        <div class="prod-item-body">详细问卷+45分钟视频+个人调理方案文档输出。比普通问诊更系统，价值感更强，适合愿意深度解决问题的中高净值用户。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-hard">5万粉后</span>
+        <div class="prod-item-name">私教陪跑项目</div>
+        <span class="prod-item-price">3000-9800元</span>
+        <div class="prod-item-body">3-6个月周期，全程方案调整，周期性跟进，覆盖高净值用户。每次只接少量客户，保证服务质量，口碑传播极强。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">最高客单</span></div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-hard">IP成熟后</span>
+        <div class="prod-item-name">私人健康顾问（年费）</div>
+        <span class="prod-item-price">5000-20000元/年</span>
+        <div class="prod-item-body">为高净值用户提供全年健康管理：定期问诊+方案调整+节气调理+紧急咨询通道。10-20个顾问客户就是非常可观的收入。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-now">立即可做</span>
+        <div class="prod-item-name">门诊特色外治</div>
+        <span class="prod-item-price">门诊收费</span>
+        <div class="prod-item-body">朱氏头皮针（你的专长）、耳穴压豆、艾灸、穴位贴敷，结合内服中药，是最完整的治疗体验，也是最强的口碑来源。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">头皮针是专长</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 寝具硬件 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:#2a3f5f;">
+      <div class="prod-cat-num">五</div>
+      <div>
+        <div class="prod-cat-title">寝具与硬件类</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">客单价高但复购低 · 适合做商单合作而非自营</div>
+      </div>
+      <div class="prod-cat-sub">商单合作为主</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-med">商单合作</span>
+        <div class="prod-item-name">助眠香薰 / 精油</div>
+        <span class="prod-item-price">50-300元</span>
+        <div class="prod-item-body">薰衣草、洋甘菊、檀香精油，或结合中医理论的复方香薰配方。市场成熟，与你IP匹配度高，适合做品牌合作内容，商单机会多。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-med">商单合作</span>
+        <div class="prod-item-name">功能性枕头</div>
+        <span class="prod-item-price">100-500元</span>
+        <div class="prod-item-body">记忆棉颈椎枕、香薰枕等，可以以「何清医生推荐款」的形式联名，借助品牌供应链和你的IP双赢。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-med">商单合作</span>
+        <div class="prod-item-name">睡眠监测设备</div>
+        <span class="prod-item-price">200-2000元</span>
+        <div class="prod-item-body">手环/戒指式/床垫式睡眠监测，可以结合你的测评体系：「先用设备监测数据，再来辨证调理」，形成强联动逻辑，是差异化合作内容角度。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-easy">轻资产联名</span>
+        <div class="prod-item-name">重力毯 / 加重毯</div>
+        <span class="prod-item-price">200-800元</span>
+        <div class="prod-item-body">物理压力刺激减少焦虑助眠，近年从欧美进入中国市场，有中医背书的版本还没有人做，联名溢价空间大。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-easy">低门槛</span>
+        <div class="prod-item-name">眼罩 / 耳塞套组</div>
+        <span class="prod-item-price">20-80元</span>
+        <div class="prod-item-body">客单价低，适合作为礼盒或工具包的配件，不建议单独作为主力产品，复购率低。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-med">商单合作</span>
+        <div class="prod-item-name">白噪音 / 助眠App</div>
+        <span class="prod-item-price">商单合作</span>
+        <div class="prod-item-body">潮汐、蜗牛睡眠等App，与你的五音助眠内容形成内容联动，可以做品牌合作内容，推广你的中医五音理论同时获得商单收入。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 线下服务 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:#3d2a0a;">
+      <div class="prod-cat-num">六</div>
+      <div>
+        <div class="prod-cat-title">线下服务与B端</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">体验最强 · 客单价最高 · 需要IP成熟度支撑</div>
+      </div>
+      <div class="prod-cat-sub">IP成熟后拓展</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-hard">IP成熟后</span>
+        <div class="prod-item-name">睡眠健康工作坊</div>
+        <span class="prod-item-price">500-2000元/人</span>
+        <div class="prod-item-body">面向高净值人群的小规模线下活动，内容包含体质测评+穴位教学+食疗演示+个人方案制定，每次10-20人，一次活动收入可观。</div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-hard">IP成熟后</span>
+        <div class="prod-item-name">企业健康讲座</div>
+        <span class="prod-item-price">5000-50000元/场</span>
+        <div class="prod-item-body">为企业提供员工睡眠健康讲座，互联网公司和金融机构需求旺盛。有IP背书后拿这类单子比没有IP容易十倍，是高毛利B端变现。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">高毛利</span></div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-hard">成熟后</span>
+        <div class="prod-item-name">方案授权合作</div>
+        <span class="prod-item-price">授权费+分成</span>
+        <div class="prod-item-body">将测评体系和调理方案授权给健康管理公司或保险公司，收取授权费或按用户量分成。IP价值的终极变现形式。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 广告商单 -->
+  <div class="prod-cat" style="margin-top:2px;">
+    <div class="prod-cat-header" style="background:#1a1a2e;">
+      <div class="prod-cat-num">七</div>
+      <div>
+        <div class="prod-cat-title">广告商单与品牌合作</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">启动最快 · 不需要库存 · 1万粉就可以开始谈</div>
+      </div>
+      <div class="prod-cat-sub">1万粉后启动</div>
+    </div>
+    <div class="prod-items">
+      <div class="prod-item">
+        <span class="prod-badge pb-now">1万粉后</span>
+        <div class="prod-item-name">睡眠相关品牌商单</div>
+        <span class="prod-item-price">1800-159000元/条</span>
+        <div class="prod-item-body">助眠代茶饮、香薰、枕具、睡眠App、健康食品品牌，健康赛道商单单价远超美妆穿搭。有执业医师资格的账号溢价空间更大，品牌为可信背书付费。</div>
+        <div class="tags" style="margin-top:8px;"><span class="t g">启动最快</span></div>
+      </div>
+      <div class="prod-item warm">
+        <span class="prod-badge pb-med">选择性接</span>
+        <div class="prod-item-name">中医/健康品牌联名</div>
+        <span class="prod-item-price">定制谈判</span>
+        <div class="prod-item-body">与茶品牌/中药品牌联名出「何清医生推荐款」，借助品牌供应链和你的IP影响力双赢。需注意只接与你定位一致的品牌，否则伤口碑。</div>
+      </div>
+      <div class="prod-item">
+        <span class="prod-badge pb-hard">IP成熟后</span>
+        <div class="prod-item-name">内容IP授权</div>
+        <span class="prod-item-price">版权费+分成</span>
+        <div class="prod-item-body">课程内容授权给在线教育平台独家上线，收取版权费加销售分成。或授权健康管理公司将内容体系集成到其产品中。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rb r" style="margin-top:20px;">
+    <div class="rb-l">产品决策的优先级原则</div>
+    <div class="rb-t"><strong>不要反过来做</strong>——很多人一开始就想着卖产品，结果没有流量也没有信任，产品卖不动还伤口碑。正确的顺序：先跑通内容和门诊引流（第一阶段）→ 上线知识付费工具包和课程（第二阶段）→ 小程序上线整合所有变现路径（第三阶段）→ 推出代茶饮等第一款实物产品（第四阶段）。内容和信任是一切商业化的基础，这个顺序不能颠倒。</div>
+  </div>
+</div>
+
+
+<!-- ══ S10: 小程序 ══ -->
+<div id="s10" class="ch">
+  <span class="ch-n">10</span>
+  <div class="ch-tag">MINI PROGRAM · 小程序是整个体系的收口</div>
+  <h2 class="ch-title">测评 · 方案 · 购买 · 预约 · 一个闭环</h2>
+  <p class="ch-desc">小程序不是独立存在的工具，是内容→私域→变现整条链路的最终落点。所有用户都汇聚到这里，完成分层和转化。</p>
+</div>
+
+<div class="sec">
+  <div class="mp-grid">
+    <div>
+      <div class="sec-title">五大功能模块</div>
+      <div class="mp-flow">
+        <div class="mp-step mp-1">
+          <div class="mp-sn">01</div>
+          <div><div class="mp-st">失眠体质精准测评</div><div class="mp-sd">核心入口。10-15题全部用症状语言→输出证型+严重程度+调理建议。基础版免费，精准版9.9-29元。这是整个小程序最重要的功能，决定所有后续转化。</div></div>
+        </div>
+        <div class="mp-step mp-2">
+          <div class="mp-sn">02</div>
+          <div><div class="mp-st">分级调理方案库</div><div class="mp-sd">证型×严重程度矩阵，对应调理方案。轻度免费预览，完整方案付费解锁或订阅获得。内容即产品，一次制作持续变现。</div></div>
+        </div>
+        <div class="mp-step mp-3">
+          <div class="mp-sn">03</div>
+          <div><div class="mp-st">预约入口</div><div class="mp-sd">线下门诊预约+线上问诊预约，直接在小程序内完成，不跳转第三方平台，降低流失率。这是小程序内最高价值的转化入口。</div></div>
+        </div>
+        <div class="mp-step mp-4">
+          <div class="mp-sn">04</div>
+          <div><div class="mp-st">产品商城</div><div class="mp-sd">代茶饮等实物产品直接下单，测评结果页精准推荐对应证型产品。从测评到购买，用户不需要跳出，转化链路最短。</div></div>
+        </div>
+        <div class="mp-step mp-5">
+          <div class="mp-sn">05</div>
+          <div style="color:var(--ink)"><div class="mp-st" style="color:var(--ink);">课程与音频库</div><div class="mp-sd" style="color:var(--muted);">付费课程、五音助眠音频、节气调理方案的访问入口，会员制或单独购买。内容变现的数字化沉淀。</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">测评设计逻辑</div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div class="c c-ink">
+          <span class="c-tag">题目设计原则</span>
+          <div class="c-title">全部用症状语言，禁止出现中医术语</div>
+          <div class="c-body">
+            示例题目：<br>
+            「入睡时脑子会停不下来，反复想事情吗？」<br>
+            「是否容易烦躁、叹气、胁肋有胀感？」<br>
+            「是否经常半夜惊醒，很难再次入睡？」<br>
+            「手脚心是否比别人更容易发热？」<br>
+            「失眠是否在月经前后明显加重？」<br>
+            「失眠持续多久了？」（判断严重程度）
+          </div>
+        </div>
+        <div class="c c-warm">
+          <span class="c-tag">输出三维度</span>
+          <div class="c-title">证型 × 严重程度 × 下一步行动</div>
+          <div class="c-body">示例输出：「你是肝郁型失眠 / 目前处于中度 / 推荐：21天调理课程 或 预约问诊」。三个维度同时呈现，用户清楚自己的情况，也清楚下一步该做什么。</div>
+        </div>
+        <div class="c">
+          <span class="c-tag">结果页商业化设计</span>
+          <div class="c-title">结果页是转化率最高的位置</div>
+          <div class="c-body">
+            <strong>轻度结果页：</strong>对应证型代茶饮推荐 + 免费7天调理方案<br>
+            <strong>中度结果页：</strong>21天课程推荐 + 线上问诊入口<br>
+            <strong>重度结果页：</strong>直接推门诊预约 + 「建议尽快专业干预」
+          </div>
+        </div>
+        <div class="c c-moss">
+          <span class="c-tag">私域钩子设计</span>
+          <div class="c-title">测评完成后的进群引导</div>
+          <div class="c-body">测评完成后统一引导：「扫码加入【失眠调理交流群】，获得完整版调理方案 + 每周何清医生直播答疑」——测评是获客，私域是留存，两者串联才能最大化价值。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ S11: 完整转化路径 ══ -->
+<div id="s11" class="ch">
+  <span class="ch-n">11</span>
+  <div class="ch-tag">CONVERSION PATH · 从陌生人到付费用户</div>
+  <h2 class="ch-title">完整转化链路 · 每步有目标有指标</h2>
+  <p class="ch-desc">内容是起点，变现是终点，中间是一个设计精密的转化链路。每一层都有明确目标和行动，不能跳步，不能乱序。</p>
+</div>
+
+<div class="sec">
+  <div class="fn">
+    <div class="fn-row fn-1">
+      <div class="fn-step">①</div>
+      <div class="fn-label"><div class="fn-ln">公域曝光</div><div class="fn-ls">抖音 / 小红书</div></div>
+      <div class="fn-desc">爆款内容 + 搜索词覆盖，用户第一次看到你。核心指标：完播率 &gt;50%、互动率 &gt;5%</div>
+      <div class="fn-metric"><span class="fn-mn">∞</span><span class="fn-ml">曝光量</span></div>
+    </div>
+    <div class="fn-row fn-2">
+      <div class="fn-step">②</div>
+      <div class="fn-label"><div class="fn-ln">关注留存</div><div class="fn-ls">系列内容追更</div></div>
+      <div class="fn-desc">系列内容钩子 → 用户主动关注，开始追更，建立初步信任。每条爆款结尾必须有明确关注引导</div>
+      <div class="fn-metric"><span class="fn-mn">5-15%</span><span class="fn-ml">关注转化</span></div>
+    </div>
+    <div class="fn-row fn-3">
+      <div class="fn-step">③</div>
+      <div class="fn-label"><div class="fn-ln">私域沉淀</div><div class="fn-ls">微信 / 社群</div></div>
+      <div class="fn-desc">失眠测评钩子 / 工具包引流 → 进入微信社群，每日温度维护，用户分层打标签</div>
+      <div class="fn-metric"><span class="fn-mn">20-30%</span><span class="fn-ml">私域转化</span></div>
+    </div>
+    <div class="fn-row fn-4">
+      <div class="fn-step">④</div>
+      <div class="fn-label"><div class="fn-ln">小程序测评</div><div class="fn-ls">精准分层</div></div>
+      <div class="fn-desc">完成测评 → 获得证型和严重程度判断 → 测评结果页精准推荐对应产品和服务</div>
+      <div class="fn-metric"><span class="fn-mn">40-60%</span><span class="fn-ml">测评完成率</span></div>
+    </div>
+    <div class="fn-row fn-5">
+      <div class="fn-step">⑤</div>
+      <div class="fn-label"><div class="fn-ln">付费意向</div><div class="fn-ls">社群互动答疑</div></div>
+      <div class="fn-desc">私域答疑 + 案例分享 → 用户产生「想找他看诊 / 买课」的具体意向，填写预约问卷</div>
+      <div class="fn-metric"><span class="fn-mn">10-20%</span><span class="fn-ml">意向率</span></div>
+    </div>
+    <div class="fn-row fn-6">
+      <div class="fn-step">⑥</div>
+      <div class="fn-label"><div class="fn-ln">变现成交</div><div class="fn-ls">多产品分层承接</div></div>
+      <div class="fn-desc">门诊预约 / 付费课程 / 实物产品购买 / 1对1咨询 → 根据用户层级匹配最合适产品</div>
+      <div class="fn-metric"><span class="fn-mn">5-15%</span><span class="fn-ml">最终成交</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <div class="sec-title">各渠道变现路径一览</div>
+    <div class="mon">
+      <div class="mon-row">
+        <div class="mon-h">变现方式</div>
+        <div class="mon-h">产品内容</div>
+        <div class="mon-h">定价区间</div>
+        <div class="mon-h">启动时机</div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">门诊引流</div></div>
+        <div class="mon-cell"><div class="mon-desc">内容→私域→预约门诊，最合规最稳定，每个到诊患者都是内容变现的直接结果</div></div>
+        <div class="mon-cell"><div class="mon-price">诊费</div></div>
+        <div class="mon-cell"><div class="mon-timing">第1个月即开始</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">线上问诊</div></div>
+        <div class="mon-cell"><div class="mon-desc">好大夫/京东健康入驻，内容引流过来转化率极高，图文+视频两种形式</div></div>
+        <div class="mon-cell"><div class="mon-price">30-300元/次</div></div>
+        <div class="mon-cell"><div class="mon-timing">立即开始</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">代茶饮产品</div></div>
+        <div class="mon-cell"><div class="mon-desc">按证型设计5款，代工厂OEM生产，测评结果页精准推荐，复购率高</div></div>
+        <div class="mon-cell"><div class="mon-price">38-128元/盒</div></div>
+        <div class="mon-cell"><div class="mon-timing">1万粉后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">品牌商单</div></div>
+        <div class="mon-cell"><div class="mon-desc">助眠相关品牌，健康赛道单价远超美妆穿搭，有执业医师资质溢价空间更大</div></div>
+        <div class="mon-cell"><div class="mon-price">1800-15万/条</div></div>
+        <div class="mon-cell"><div class="mon-timing">1万粉后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">轻量工具包</div></div>
+        <div class="mon-cell"><div class="mon-desc">体质报告PDF+食疗方+穴位图+打卡表，零边际成本，无限售卖</div></div>
+        <div class="mon-cell"><div class="mon-price">29-99元</div></div>
+        <div class="mon-cell"><div class="mon-timing">1万粉后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">21天训练营</div></div>
+        <div class="mon-cell"><div class="mon-desc">视频课+打卡+社群答疑，私域内测后公开上线，一次制作持续销售</div></div>
+        <div class="mon-cell"><div class="mon-price">299-699元</div></div>
+        <div class="mon-cell"><div class="mon-timing">3个月后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell"><div class="mon-name">1对1咨询</div></div>
+        <div class="mon-cell"><div class="mon-desc">45分钟视频+个人调理方案文档，高价值个性化服务，筛选高意向用户</div></div>
+        <div class="mon-cell"><div class="mon-price">399-1999元</div></div>
+        <div class="mon-cell"><div class="mon-timing">2万粉后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell" style="background:var(--moss); color:white;"><div class="mon-name" style="color:white;">定制膏方</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-desc" style="color:rgba(255,255,255,0.7);">一人一方，秋冬开方，中医最高客单价产品，复购率高，用户黏性极强</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-price" style="color:var(--gold-lt);">500-2000元</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-timing" style="color:rgba(255,255,255,0.55);">5万粉后</div></div>
+      </div>
+      <div class="mon-row">
+        <div class="mon-cell" style="background:var(--moss); color:white;"><div class="mon-name" style="color:white;">私人顾问</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-desc" style="color:rgba(255,255,255,0.7);">年费制，高净值用户全年健康管理，10-20个客户即是可观收入</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-price" style="color:var(--gold-lt);">5000-20000元/年</div></div>
+        <div class="mon-cell" style="background:var(--moss);"><div class="mon-timing" style="color:rgba(255,255,255,0.55);">IP成熟后</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL PQ -->
+<div class="pq dark">
+  <p class="pq-t">你最大的竞争优势是<em>真实性</em>——三代传承、名师学习、军旅经历、援滇支边，每一个都是旁人无法复制的故事。<em>放开来讲，不要藏着。</em>流量来自共鸣，信任来自真实，变现来自专业。三者合一，这个IP没有天花板。</p>
+  <p class="pq-s">全案核心原则 · 何清医生睡眠IP · 2025</p>
+</div>
+
+<footer>何清医生 · 睡眠IP完整战略手册 · 概念阶段决策框架 · 2025年</footer>
+</body>
+</html>
